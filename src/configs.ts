@@ -1,5 +1,3 @@
-import process from "process";
-
 // Contract addresses – update after deployment to Sepolia
 export const CONTRACT_ADDRESSES = {
   skillToken: "0x5FbDB2315678afecb367f032d93F642f64180aa3",   // Hardhat default
@@ -7,7 +5,7 @@ export const CONTRACT_ADDRESSES = {
   licenseNFT: "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
 };
 
-export const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "http://localhost:8080";
+export const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
 
 // Chain configuration
 export const SUPPORTED_CHAIN_ID = 31337; // Hardhat local; change to 11155111 for Sepolia
