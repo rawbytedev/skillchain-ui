@@ -1,13 +1,13 @@
 // Contract addresses – update after deployment to Sepolia
 export const CONTRACT_ADDRESSES = {
-  skillToken: "0x5FbDB2315678afecb367f032d93F642f64180aa3",   // Hardhat default
-  stakingNFT: "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
-  licenseNFT: "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+  skillToken: "0x74ebE60854a4760656C8Afbb5a544BFa6339BA8a",
+  stakingNFT: "0xc184f10Ae70DDa08D72fff8839fECfC6aFA745Cf",
+  licenseNFT: "0x06A391E1b83501129EAD2640C6CC9447De64A6Ba",
 };
 
 export const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
 
 // Chain configuration
-export const SUPPORTED_CHAIN_ID = 31337; // Hardhat local; change to 11155111 for Sepolia
-export const SUPPORTED_CHAIN_NAME = "Hardhat Local";
-export const RPC_URL = "http://localhost:8545";
+export const SUPPORTED_CHAIN_ID = 11155111; // Sepolia
+export const SUPPORTED_CHAIN_NAME = "Sepolia Testnet";
+export const RPC_URL = "https://eth-sepolia-testnet.api.pocket.network";
