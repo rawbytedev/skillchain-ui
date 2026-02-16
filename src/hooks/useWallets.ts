@@ -1,11 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { ethers } from 'ethers';
 
 declare global {
-  interface window {
-    ethereum?:any
+  interface Window {
+    ethereum?: any;
   }
 }
+
 export function useWallet() {
   const [account, setAccount] = useState<string | null>(null);
   const [provider, setProvider] = useState<ethers.BrowserProvider | null>(null);
