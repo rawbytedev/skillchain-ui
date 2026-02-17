@@ -51,37 +51,49 @@ export function StakeTool({ signer }: Props) {
   };
 
   return (
-    <div className="p-4 border rounded">
-      <h2 className="text-xl font-bold mb-4">Stake & List a Tool</h2>
-      <input
-        type="text"
-        placeholder="Tool Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        className="block w-full p-2 border mb-2"
-      />
-      <input
-        type="text"
-        placeholder="Description"
-        value={description}
-        onChange={(e) => setDescription(e.target.value)}
-        className="block w-full p-2 border mb-2"
-      />
-      <input
-        type="text"
-        placeholder="Stake Amount (SKILL)"
-        value={stakeAmount}
-        onChange={(e) => setStakeAmount(e.target.value)}
-        className="block w-full p-2 border mb-2"
-      />
-      <button
-        onClick={handleStake}
-        disabled={loading}
-        className="bg-blue-500 text-white px-4 py-2 rounded disabled:bg-gray-400"
-      >
-        {loading ? 'Processing...' : 'Stake & List'}
-      </button>
-      {result && <pre className="mt-2 p-2 bg-gray-100">{result}</pre>}
+    <div className="card">
+      <h3 className="text-xl font-bold mb-6 text-slate-800 dark:text-white">Stake & List a Tool</h3>
+      <div className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium text-slate-500 mb-1">Tool Name</label>
+          <input
+            type="text"
+            placeholder="e.g. Data Analyzer Pro"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-slate-500 mb-1">Description</label>
+          <input
+            type="text"
+            placeholder="Briefly describe what this tool does"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-slate-500 mb-1">Stake Amount (SKILL)</label>
+          <input
+            type="text"
+            placeholder="10"
+            value={stakeAmount}
+            onChange={(e) => setStakeAmount(e.target.value)}
+          />
+        </div>
+        <button
+          onClick={handleStake}
+          disabled={loading}
+          className="w-full py-3"
+        >
+          {loading ? 'Processing Transaction...' : 'Stake & List Tool'}
+        </button>
+      </div>
+      {result && (
+        <div className={`mt-6 p-4 rounded-lg text-sm font-mono ${result.startsWith('✅') ? 'bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-400' : 'bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-400'}`}>
+          {result}
+        </div>
+      )}
     </div>
   );
 }

@@ -61,43 +61,55 @@ export function LicenseRequest({ signer, account }: Props) {
   };
 
   return (
-    <div className="p-4 border rounded">
-      <h2 className="text-xl font-bold mb-4">License Management</h2>
-      <input
-        type="text"
-        placeholder="Tool ID"
-        value={toolId}
-        onChange={(e) => setToolId(e.target.value)}
-        className="block w-full p-2 border mb-2"
-      />
-      <button
-        onClick={handleRequestLicense}
-        disabled={loading}
-        className="bg-green-500 text-white px-4 py-2 rounded mr-2 disabled:bg-gray-400"
-      >
-        Request License
-      </button>
-      {licenseInfo && (
-        <>
-          <pre className="mt-2 p-2 bg-gray-100 text-xs overflow-auto">
-            {JSON.stringify(licenseInfo, null, 2)}
-          </pre>
+    <div className="card">
+      <h3 className="text-xl font-bold mb-6 text-slate-800 dark:text-white">License Management</h3>
+      <div className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium text-slate-500 mb-1">Tool ID</label>
+          <input
+            type="text"
+            placeholder="Enter Tool ID"
+            value={toolId}
+            onChange={(e) => setToolId(e.target.value)}
+          />
+        </div>
+        
+        <div className="flex flex-wrap gap-3">
           <button
-            onClick={handleMintLicense}
+            onClick={handleRequestLicense}
             disabled={loading}
-            className="bg-purple-500 text-white px-4 py-2 rounded mt-2 mr-2"
+            className="flex-1 min-w-[150px] bg-emerald-600 hover:bg-emerald-700"
           >
-            Mint License (pay {licenseInfo.price} ETH)
+            Request License
           </button>
-          {mintTx && <p className="mt-2">✅ Minted: {mintTx}</p>}
-        </>
-      )}
-      <button
-        onClick={handleVerify}
-        className="bg-gray-500 text-white px-4 py-2 rounded mt-2"
-      >
-        Verify Access
-      </button>
+          <button
+            onClick={handleVerify}
+            className="flex-1 min-w-[150px] bg-slate-600 hover:bg-slate-700"
+          >
+            Verify Access
+          </button>
+        </div>
+
+        {licenseInfo && (
+          <div className="mt-6 p-4 bg-slate-50 dark:bg-slate-900/30 rounded-lg border border-slate-200 dark:border-slate-800">
+            <p className="text-xs font-mono text-slate-500 mb-4 overflow-auto max-h-32">
+              {JSON.stringify(licenseInfo, null, 2)}
+            </p>
+            <button
+              onClick={handleMintLicense}
+              disabled={loading}
+              className="w-full py-3 bg-purple-600 hover:bg-purple-700"
+            >
+              {loading ? 'Minting License...' : `Mint License (${licenseInfo.price} ETH)`}
+            </button>
+            {mintTx && (
+              <div className="mt-4 p-3 bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-400 rounded text-sm font-mono break-all">
+                ✅ Minted: {mintTx}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
