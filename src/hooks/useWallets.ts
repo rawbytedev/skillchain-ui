@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ethers } from 'ethers';
+import { useState } from "react";
+import { ethers } from "ethers";
 
 declare global {
   interface Window {
@@ -36,7 +36,7 @@ export function useWallet() {
     if (!window.ethereum) return;
     try {
       await window.ethereum.request({
-        method: 'wallet_switchEthereumChain',
+        method: "wallet_switchEthereumChain",
         params: [{ chainId: `0x${targetChainId.toString(16)}` }],
       });
     } catch (switchError: any) {
@@ -47,6 +47,42 @@ export function useWallet() {
       }
     }
   };
+  /**
+   * Adds a new network to MetaMask.
+   * @param networkParams - Network configuration object (see MetaMask docs)
+   */
+  const addNetwork = async (networkParams: {
+    chainId: string; // '0x' + hex chain id
+    chainName: string;
+    nativeCurrency?: {
+      name: string;
+      symbol: string;
+      decimals: number;
+    };
+    rpcUrls: string[];
+    blockExplorerUrls?: string[];
+  }) => {
+    if (!window.ethereum) {
+      alert("MetaMask is not installed!");
+      return;
+    }
+    try {
+      await window.ethereum.request({
+        method: "wallet_addEthereumChain",
+        params: [networkParams],
+      });
+    } catch (addError) {
+      console.error("Failed to add network:", addError);
+    }
+  };
 
-  return { account, provider, signer, chainId, connectWallet, switchNetwork };
+  return {
+    account,
+    provider,
+    signer,
+    chainId,
+    connectWallet,
+    switchNetwork,
+    addNetwork,
+  };
 }
