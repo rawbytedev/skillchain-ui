@@ -34,13 +34,13 @@ export function LicenseRequest({ signer, account }: Props) {
     if (!licenseNFT || !licenseInfo) return;
     setLoading(true);
     try {
-      const r = licenseInfo.signature_r.startsWith("0x")
-        ? licenseInfo.signature_r
-        : "0x" + licenseInfo.signature_r;
-      const s = licenseInfo.signature_s.startsWith("0x")
-        ? licenseInfo.signature_s
-        : "0x" + licenseInfo.signature_s;
-      let v = licenseInfo.signature_v;
+      const sig = licenseInfo.signature;
+      if (!sig) throw new Error("Signature missing from license info");
+
+      // Ensure each component has 0x prefix
+      const r = sig.r.startsWith("0x") ? sig.r : "0x" + sig.r;
+      const s = sig.s.startsWith("0x") ? sig.s : "0x" + sig.s;
+      let v = sig.v;
       if (typeof v === "number") {
         v = v.toString(16);
       }
@@ -48,17 +48,22 @@ export function LicenseRequest({ signer, account }: Props) {
         v = "0x" + v;
       }
 
+      // Combine into a single 65-byte signature
       const signature = ethers.concat([
         ethers.getBytes(r),
         ethers.getBytes(s),
         ethers.getBytes(v),
       ]);
+
+      // Price is already in wei as a string
+      const priceWei = ethers.parseUnits(licenseInfo.price, "wei");
+
       const tx = await licenseNFT.mintLicense(
         licenseInfo.tool_id,
         licenseInfo.expires_at,
         licenseInfo.nonce,
         signature,
-        { value: ethers.parseUnits(licenseInfo.price, "wei") }, // price in wei string
+        { value: priceWei },
       );
       const receipt = await tx.wait();
       setMintTx(receipt.hash);
