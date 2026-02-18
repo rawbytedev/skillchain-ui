@@ -34,10 +34,20 @@ export function LicenseRequest({ signer, account }: Props) {
     if (!licenseNFT || !licenseInfo) return;
     setLoading(true);
     try {
+      const r = licenseInfo.signature_r.startsWith('0x') ? licenseInfo.signature_r : '0x' + licenseInfo.signature_r;
+      const s = licenseInfo.signature_s.startsWith('0x') ? licenseInfo.signature_s : '0x' + licenseInfo.signature_s;
+      let v = licenseInfo.signature_v;
+      if (typeof v === 'number') {
+        v = v.toString(16);
+      }
+      if (!v.startsWith('0x')) {
+        v = '0x' + v;
+      }
+
       const signature = ethers.concat([
-        ethers.getBytes('0x' + licenseInfo.signature_r),
-        ethers.getBytes('0x' + licenseInfo.signature_s),
-        ethers.getBytes('0x' + licenseInfo.signature_v),
+        ethers.getBytes(r),
+        ethers.getBytes(s),
+        ethers.getBytes(v),
       ]);
       const tx = await licenseNFT.mintLicense(
         licenseInfo.tool_id,
