@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { ethers } from 'ethers';
-import { requestLicense, verifyAccess } from '../services/backend';
-import { useContract } from '../hooks/useContract';
+import { useState } from "react";
+import { ethers } from "ethers";
+import { requestLicense, verifyAccess } from "../services/backend";
+import { useContract } from "../hooks/useContract";
 
 interface Props {
   signer: ethers.JsonRpcSigner;
@@ -10,10 +10,10 @@ interface Props {
 
 export function LicenseRequest({ signer, account }: Props) {
   const { licenseNFT } = useContract(signer);
-  const [toolId, setToolId] = useState('');
+  const [toolId, setToolId] = useState("");
   const [loading, setLoading] = useState(false);
   const [licenseInfo, setLicenseInfo] = useState<any>(null);
-  const [mintTx, setMintTx] = useState('');
+  const [mintTx, setMintTx] = useState("");
 
   const handleRequestLicense = async () => {
     setLoading(true);
@@ -34,14 +34,18 @@ export function LicenseRequest({ signer, account }: Props) {
     if (!licenseNFT || !licenseInfo) return;
     setLoading(true);
     try {
-      const r = licenseInfo.signature_r.startsWith('0x') ? licenseInfo.signature_r : '0x' + licenseInfo.signature_r;
-      const s = licenseInfo.signature_s.startsWith('0x') ? licenseInfo.signature_s : '0x' + licenseInfo.signature_s;
+      const r = licenseInfo.signature_r.startsWith("0x")
+        ? licenseInfo.signature_r
+        : "0x" + licenseInfo.signature_r;
+      const s = licenseInfo.signature_s.startsWith("0x")
+        ? licenseInfo.signature_s
+        : "0x" + licenseInfo.signature_s;
       let v = licenseInfo.signature_v;
-      if (typeof v === 'number') {
+      if (typeof v === "number") {
         v = v.toString(16);
       }
-      if (!v.startsWith('0x')) {
-        v = '0x' + v;
+      if (!v.startsWith("0x")) {
+        v = "0x" + v;
       }
 
       const signature = ethers.concat([
@@ -54,7 +58,7 @@ export function LicenseRequest({ signer, account }: Props) {
         licenseInfo.expires_at,
         licenseInfo.nonce,
         signature,
-        { value: ethers.parseEther(licenseInfo.price) } // price in wei string
+        { value: ethers.parseUnits(licenseInfo.price, "wei") }, // price in wei string
       );
       const receipt = await tx.wait();
       setMintTx(receipt.hash);
@@ -72,10 +76,14 @@ export function LicenseRequest({ signer, account }: Props) {
 
   return (
     <div className="card">
-      <h3 className="text-xl font-bold mb-6 text-slate-800 dark:text-white">License Management</h3>
+      <h3 className="text-xl font-bold mb-6 text-slate-800 dark:text-white">
+        License Management
+      </h3>
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-500 mb-1">Tool ID</label>
+          <label className="block text-sm font-medium text-slate-500 mb-1">
+            Tool ID
+          </label>
           <input
             type="text"
             placeholder="Enter Tool ID"
@@ -83,7 +91,7 @@ export function LicenseRequest({ signer, account }: Props) {
             onChange={(e) => setToolId(e.target.value)}
           />
         </div>
-        
+
         <div className="flex flex-wrap gap-3">
           <button
             onClick={handleRequestLicense}
@@ -110,7 +118,9 @@ export function LicenseRequest({ signer, account }: Props) {
               disabled={loading}
               className="w-full py-3 bg-purple-600 hover:bg-purple-700"
             >
-              {loading ? 'Minting License...' : `Mint License (${licenseInfo.price} ETH)`}
+              {loading
+                ? "Minting License..."
+                : `Mint License (${licenseInfo.price} ETH)`}
             </button>
             {mintTx && (
               <div className="mt-4 p-3 bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-400 rounded text-sm font-mono break-all">
