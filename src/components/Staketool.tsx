@@ -19,8 +19,7 @@ export function StakeTool({ signer }: Props) {
     if (!skillToken || !stakingNFT) return;
     setLoading(true);
     try {
-      const stake_addr = await stakingNFT.getAddress()
-        const amount = ethers.parseEther(stakeAmount);
+      const amount = ethers.parseEther(stakeAmount);
       // Approve
       const approveTx = await skillToken.approve(await stakingNFT.getAddress(), amount);
       await approveTx.wait();
