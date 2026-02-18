@@ -5,7 +5,7 @@ export const CONTRACT_ADDRESSES = {
   licenseNFT: "0x06A391E1b83501129EAD2640C6CC9447De64A6Ba",
 };
 
-export const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
+export const BACKEND_URL = "https://skillchain-gnn3.onrender.com";
 
 // Chain configuration
 export const SUPPORTED_CHAIN_ID = 11155111; // Sepolia

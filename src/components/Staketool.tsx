@@ -29,19 +29,19 @@ export function StakeTool({ signer }: Props) {
       const metadataURI = `ipfs://${name.replace(/\s/g, '')}`;
       const listTx = await stakingNFT.listTool(amount, metadataURI);
       const receipt = await listTx.wait();
-      const transfer = receipt.logs
-      .filter((log: any) => log.address.toLowerCase() === stake_addr.toLowerCase())
-      .map((log: any)=> stakingNFT.interface.parseLog(log))
-      .filter((parsedLog: any) => parsedLog !==null)
+      
+      // Parse logs to find ToolListed event
+      const toolListedEvent = receipt.logs
+        .map((log: any) => {
+          try {
+            return stakingNFT.interface.parseLog(log);
+          } catch (e) {
+            return null;
+          }
+        })
+        .find((event: any) => event && event.name === "ToolListed");
 
-      transfer.forEach((event: any) => {
-        if (event.name === " ToolListed"){
-
-        }
-        
-      });
-      // Find token ID from event (simplified – in real app you'd parse logs)
-      const tokenId = 0; // replace with actual parsing
+      const tokenId = toolListedEvent ? toolListedEvent.args.toolId.toString() : "Unknown";
       setResult(`✅ Tool listed with ID: ${tokenId}`);
     } catch (error: any) {
       setResult(`❌ Error: ${error.message}`);
