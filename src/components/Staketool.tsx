@@ -56,57 +56,73 @@ export function StakeTool({ signer }: Props) {
   };
 
   return (
-    <div className="card">
-      <h3 className="text-xl font-bold mb-6 text-slate-800 dark:text-white">
-        Stake & List a Tool
-      </h3>
-      <div className="space-y-4">
-        <div>
-          <label className="block text-sm font-medium text-slate-500 mb-1">
-            Tool Name
-          </label>
-          <input
-            type="text"
-            placeholder="e.g. Data Analyzer Pro"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-slate-500 mb-1">
-            Description
-          </label>
-          <input
-            type="text"
-            placeholder="Briefly describe what this tool does"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-slate-500 mb-1">
-            Stake Amount (SKILL)
-          </label>
-          <input
-            type="text"
-            placeholder="10"
-            value={stakeAmount}
-            onChange={(e) => setStakeAmount(e.target.value)}
-          />
-        </div>
-        <button
-          onClick={handleStake}
-          disabled={loading}
-          className="w-full py-3"
-        >
-          {loading ? "Processing Transaction..." : "Stake & List Tool"}
-        </button>
+    <div className="card animate-fade-in">
+      <div className="flex items-center justify-between mb-8">
+        <h3 className="text-2xl font-bold text-slate-800 dark:text-white">Stake & List Tool</h3>
+        <div className="px-3 py-1 bg-blue-500/10 text-blue-500 rounded-full text-xs font-bold uppercase tracking-widest">Protocol V1</div>
       </div>
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div className="space-y-5">
+          <div>
+            <label>Tool Identity</label>
+            <input
+              type="text"
+              placeholder="e.g. Neural Link API"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </div>
+          <div>
+            <label>Functional Description</label>
+            <input
+              type="text"
+              placeholder="What does this tool enable?"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+          </div>
+        </div>
+        
+        <div className="space-y-5 flex flex-col justify-between">
+          <div>
+            <label>Staking Commitment (SKILL)</label>
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="10.00"
+                value={stakeAmount}
+                onChange={(e) => setStakeAmount(e.target.value)}
+                className="pr-20"
+              />
+              <div className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-sm">SKILL</div>
+            </div>
+          </div>
+          
+          <button
+            onClick={handleStake}
+            disabled={loading}
+            className="btn-primary w-full py-4 text-base"
+          >
+            {loading ? (
+              <>
+                <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Confirming Stake...
+              </>
+            ) : 'Activate Listing'}
+          </button>
+        </div>
+      </div>
+
       {result && (
-        <div
-          className={`mt-6 p-4 rounded-lg text-sm font-mono ${result.startsWith("✅") ? "bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-400" : "bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-400"}`}
-        >
-          {result}
+        <div className={`p-5 rounded-xl text-sm font-mono border ${result.startsWith('✅') ? 'bg-green-500/5 border-green-500/20 text-green-600 dark:text-green-400' : 'bg-red-500/5 border-red-500/20 text-red-600 dark:text-red-400'}`}>
+          <div className="flex items-start gap-3">
+            <span className="text-lg">{result.startsWith('✅') ? '✨' : '⚠️'}</span>
+            <span className="break-all">{result}</span>
+          </div>
         </div>
       )}
     </div>

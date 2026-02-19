@@ -80,56 +80,65 @@ export function LicenseRequest({ signer, account }: Props) {
   };
 
   return (
-    <div className="card">
-      <h3 className="text-xl font-bold mb-6 text-slate-800 dark:text-white">
-        License Management
-      </h3>
-      <div className="space-y-4">
+    <div className="card animate-fade-in">
+      <div className="flex items-center justify-between mb-8">
+        <h3 className="text-2xl font-bold text-slate-800 dark:text-white">License Management</h3>
+        <div className="px-3 py-1 bg-emerald-500/10 text-emerald-500 rounded-full text-xs font-bold uppercase tracking-widest">Access Control</div>
+      </div>
+      
+      <div className="space-y-6">
         <div>
-          <label className="block text-sm font-medium text-slate-500 mb-1">
-            Tool ID
-          </label>
-          <input
-            type="text"
-            placeholder="Enter Tool ID"
-            value={toolId}
-            onChange={(e) => setToolId(e.target.value)}
-          />
+          <label>Target Tool ID</label>
+          <div className="relative">
+            <input
+              type="text"
+              placeholder="Enter numerical ID"
+              value={toolId}
+              onChange={(e) => setToolId(e.target.value)}
+              className="pl-10"
+            />
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
         </div>
-
-        <div className="flex flex-wrap gap-3">
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <button
             onClick={handleRequestLicense}
             disabled={loading}
-            className="flex-1 min-w-[150px] bg-emerald-600 hover:bg-emerald-700"
+            className="btn-success py-4"
           >
-            Request License
+            {loading ? 'Requesting...' : 'Request License'}
           </button>
           <button
             onClick={handleVerify}
-            className="flex-1 min-w-[150px] bg-slate-600 hover:bg-slate-700"
+            className="btn-secondary py-4"
           >
             Verify Access
           </button>
         </div>
 
         {licenseInfo && (
-          <div className="mt-6 p-4 bg-slate-50 dark:bg-slate-900/30 rounded-lg border border-slate-200 dark:border-slate-800">
-            <p className="text-xs font-mono text-slate-500 mb-4 overflow-auto max-h-32">
+          <div className="mt-8 p-6 bg-slate-900/40 rounded-2xl border border-slate-800 animate-fade-in">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">Signed Quote</span>
+              <span className="text-xs font-bold text-emerald-500">READY TO MINT</span>
+            </div>
+            <pre className="text-[10px] font-mono text-slate-400 mb-6 overflow-auto max-h-32 p-3 bg-black/20 rounded-lg">
               {JSON.stringify(licenseInfo, null, 2)}
-            </p>
+            </pre>
             <button
               onClick={handleMintLicense}
               disabled={loading}
-              className="w-full py-3 bg-purple-600 hover:bg-purple-700"
+              className="w-full py-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white shadow-xl shadow-purple-500/20"
             >
-              {loading
-                ? "Minting License..."
-                : `Mint License (${licenseInfo.price} ETH)`}
+              {loading ? 'Minting NFT...' : `Mint License (${licenseInfo.price} ETH)`}
             </button>
             {mintTx && (
-              <div className="mt-4 p-3 bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-400 rounded text-sm font-mono break-all">
-                ✅ Minted: {mintTx}
+              <div className="mt-4 p-4 bg-green-500/10 border border-green-500/20 text-green-400 rounded-xl text-xs font-mono break-all flex items-center gap-2">
+                <span className="text-base">💎</span>
+                <span>TX: {mintTx}</span>
               </div>
             )}
           </div>
